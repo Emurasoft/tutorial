@@ -50,7 +50,11 @@ You can use HelloWorld as the starting point for your program, or alternatively,
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <windowsx.h>
+#ifdef _DEBUG
 #define VERIFY(f) _ASSERTE(f)
+#else
+#define VERIFY(f) ((void)(f))
+#endif
 #define ETL_FRAME_CLASS_NAME MyCFrame
 #include "etlframe.h"
 
@@ -146,7 +150,11 @@ void MyCFrame::OnCommand(HWND hwnd) {
 	#define WIN32_LEAN_AND_MEAN
 	#include <windows.h>
 	#include <windowsx.h>
+	#ifdef _DEBUG
 	#define VERIFY(f) _ASSERTE(f)
+	#else
+	#define VERIFY(f) ((void)(f))
+	#endif
 	#define EE_EXTERN_ONLY
 	#define ETL_FRAME_CLASS_NAME CMyFrame
 	#include "etlframe.h"
